@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 Kids AI Magic Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #65c3c8;
+            --secondary-color: #ef9fbc;
+            --accent-color: #eeaf3a;
+            --info-color: #42adbb;
+            --success-color: #499380;
+            --warning-color: #e97f14;
+            --font-heading: 'Fredoka One', cursive;
+            --font-body: 'Nunito', sans-serif;
+            --border-radius: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, #faf7f5 0%, #efeae6 25%, #e7e2df 50%, #ef9fbc 75%, #65c3c8 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 32px rgba(101,195,200,0.2);
+        }
+
+        .header h1 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(101,195,200,0.2);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(101,195,200,0.1);
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 48px rgba(101,195,200,0.2);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-title {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .feature-btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-family: var(--font-body);
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .feature-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(101,195,200,0.3);
+        }
+
+        .feature-card:nth-child(1) { background: linear-gradient(135deg, #fff6e6, #ffe0e0); }
+        .feature-card:nth-child(2) { background: linear-gradient(135deg, #e6fff9, #e0f0ff); }
+        .feature-card:nth-child(3) { background: linear-gradient(135deg, #fff6e6, #ffecf8); }
+        .feature-card:nth-child(4) { background: linear-gradient(135deg, #e6f9ff, #e0e6ff); }
+
+        .decorative-shape {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.8), rgba(255,255,255,0));
+            z-index: 0;
+        }
+
+        .shape1 { top: -75px; right: -75px; }
+        .shape2 { bottom: -75px; left: -75px; }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                padding: 0.5rem;
+            }
+
+            .feature-card {
+                min-height: auto;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    </header>
+
+    <div class="container">
+        <header class="header">
+            <h1>🎨 Kids AI Magic Studio ✨</h1>
+            <p>Welcome to a world of imagination where your drawings come to life, stories unfold, and learning becomes magical!</p>
+        </header>
+
+        <div class="features-grid">
+            <!-- Drawing to Life Feature -->
+            <div class="feature-card" onclick="window.location.href='drawing.html'">
+                <div class="decorative-shape shape1"></div>
+                <div>
+                    <div class="feature-icon">🎨</div>
+                    <h2 class="feature-title">Drawing to Life</h2>
+                    <p class="feature-description">Transform your drawings into magical animated characters! Watch them move and dance in exciting videos.</p>
+                </div>
+                <a href="drawing.html" class="feature-btn">Start Creating ✨</a>
+            </div>
+
+            <!-- Learn ABCs Feature -->
+            <div class="feature-card" onclick="window.location.href='alphabet.html'">
+                <div class="decorative-shape shape2"></div>
+                <div>
+                    <div class="feature-icon">📚</div>
+                    <h2 class="feature-title">Learn ABCs</h2>
+                    <p class="feature-description">Explore the alphabet with fun animations and sounds. Interactive learning made fun!</p>
+                </div>
+                <a href="alphabet.html" class="feature-btn">Learn ABCs 🔤</a>
+            </div>
+
+            <!-- Story Generator Feature -->
+            <div class="feature-card" onclick="window.location.href='story-generator.html'">
+                <div class="decorative-shape shape1"></div>
+                <div>
+                    <div class="feature-icon">📖</div>
+                    <h2 class="feature-title">Story Generator</h2>
+                    <p class="feature-description">Create magical stories with AI! Choose themes and characters for endless adventures.</p>
+                </div>
+                <a href="story-generator.html" class="feature-btn">Create Stories 📝</a>
+            </div>
+
+            <!-- Fun Puzzles Feature -->
+            <div class="feature-card" onclick="window.location.href='puzzles.html'">
+                <div class="decorative-shape shape2"></div>
+                <div>
+                    <div class="feature-icon">🧩</div>
+                    <h2 class="feature-title">Fun Puzzles</h2>
+                    <p class="feature-description">Challenge yourself with fun riddles and puzzles. Perfect for young minds!</p>
+                </div>
+                <a href="puzzles.html" class="feature-btn">Solve Puzzles 🎯</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add hover effect to feature cards
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body>
+</html>
+            
+            <div class="upload-area" id="upload-area">
+                <div class="upload-content">
+                    <div class="upload-icon">🎨</div>
+                    <p>Drag your drawing here or click to choose!</p>
+                    <input type="file" id="drawing-input" accept="image/*" hidden>
+                    <button class="magic-btn primary" onclick="document.getElementById('drawing-input').click()">
+                        Choose Drawing
+                    </button>
+                </div>
+            </div>
+            
+            <div id="drawing-preview" class="drawing-preview hidden">
+                <img id="preview-image" alt="Your drawing">
+                <button class="magic-btn success" onclick="analyzeDrawing()">
+                    ✨ Analyze My Drawing!
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 2: Analysis Results -->
+        <section id="step-2" class="magic-step hidden">
+            <div class="step-header">
+                <h2>🔍 Step 2: Drawing Analysis</h2>
+            </div>
+            
+            <div class="analysis-results">
+                <div class="analysis-card">
+                    <h3>What I See:</h3>
+                    <p id="analysis-description"></p>
+                    
+                    <h3>Main Character:</h3>
+                    <span id="main-category" class="category-tag"></span>
+                    
+                    <div id="suggestions" class="suggestions"></div>
+                    
+                    <button class="magic-btn success" onclick="proceedToCharacterGeneration()">
+                        🎭 Create My Character!
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3: Character Generation -->
+        <section id="step-3" class="magic-step hidden">
+            <div class="step-header">
+                <h2>🎭 Step 3: Character Creation</h2>
+            </div>
+            
+            <div class="character-options">
+                <div class="style-selector">
+                    <h3>Choose Style:</h3>
+                    <div class="style-buttons">
+                        <button class="style-btn active" data-style="cartoon">🎨 Cartoon</button>
+                        <button class="style-btn" data-style="disney">🏰 Disney</button>
+                        <button class="style-btn" data-style="pixar">🎬 Pixar</button>
+                    </div>
+                </div>
+                
+                <button class="magic-btn primary" onclick="generateCharacter()">
+                    ✨ Generate Character!
+                </button>
+            </div>
+            
+            <div id="character-result" class="character-result hidden">
+                <img id="character-image" alt="Generated character">
+                <button class="magic-btn success" onclick="proceedToVideoGeneration()">
+                    🎬 Make It Move!
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 4: Video Generation -->
+        <section id="step-4" class="magic-step hidden">
+            <div class="step-header">
+                <h2>🎬 Step 4: Bring Character to Life!</h2>
+            </div>
+            
+            <div class="motion-options">
+                <div class="motion-selector">
+                    <h3>How should your character move?</h3>
+                    <div class="motion-buttons">
+                        <button class="motion-btn active" data-motion="gentle">🌟 Gentle</button>
+                        <button class="motion-btn" data-motion="playful">🎈 Playful</button>
+                        <button class="motion-btn" data-motion="dancing">💃 Dancing</button>
+                    </div>
+                </div>
+                
+                <button class="magic-btn primary" onclick="createVideo()">
+                    🎥 Create Magic Video!
+                </button>
+            </div>
+            
+            <div id="video-result" class="video-result hidden">
+                <div id="video-container"></div>
+                <button class="magic-btn success" onclick="proceedToStoryGeneration()">
+                    📚 Create Story!
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 5: Story Generation -->
+        <section id="step-5" class="magic-step hidden">
+            <div class="step-header">
+                <h2>📚 Step 5: Your Magical Story</h2>
+            </div>
+            
+            <div class="story-options">
+                <div class="theme-selector">
+                    <h3>Story Theme:</h3>
+                    <div class="theme-buttons">
+                        <button class="theme-btn active" data-theme="adventure">🗺️ Adventure</button>
+                        <button class="theme-btn" data-theme="friendship">👫 Friendship</button>
+                        <button class="theme-btn" data-theme="learning">📖 Learning</button>
+                    </div>
+                </div>
+                
+                <button class="magic-btn primary" onclick="generateStory()">
+                    ✨ Write My Story!
+                </button>
+            </div>
+            
+            <div id="story-result" class="story-result hidden">
+                <div class="story-container">
+                    <div id="story-text" class="story-text"></div>
+                </div>
+                
+                <div class="final-result">
+                    <h3>🎉 Your Complete Magic Creation!</h3>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <h4>Original Drawing</h4>
+                            <img id="final-drawing" alt="Original drawing">
+                        </div>
+                        <div class="result-item">
+                            <h4>AI Character</h4>
+                            <img id="final-character" alt="Generated character">
+                        </div>
+                        <div class="result-item">
+                            <h4>Magic Video</h4>
+                            <div id="final-video"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="magic-btn success" onclick="downloadResults()">
+                            💾 Download Everything!
+                        </button>
+                        <button class="magic-btn primary" onclick="startOver()">
+                            🔄 Create Another!
+                        </button>
+                        <button class="magic-btn secondary" onclick="shareResults()">
+                            🔗 Share with Family!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <h3 id="loading-title">Working magic...</h3>
+            <p id="loading-message">Please wait while we create something amazing!</p>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification System -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Story Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .story-form {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff6e6, #ffe0e0);
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Nunito', sans-serif;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #4a4a4a;
+        }
+
+        .form-group select,
+        .form-group input[type="text"],
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ffd6d6;
+            border-radius: 8px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1em;
+        }
+
+        .theme-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .theme-option {
+            padding: 10px;
+            border: 2px solid #ffd6d6;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .theme-option.selected {
+            background: #ff6b6b;
+            color: white;
+            border-color: #ff6b6b;
+        }
+
+        .generate-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+            display: block;
+            margin: 20px auto;
+            font-size: 1.2em;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .story-output {
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            font-family: 'Nunito', sans-serif;
+            line-height: 1.6;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #ff6b6b;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-button">← Back to Home</a>
+    <div class="container">
+        <h1 class="title">Story Generator 📚</h1>
+        <div class="story-form">
+            <div class="form-group">
+                <label>Choose a Theme:</label>
+                <div class="theme-options">
+                    <div class="theme-option" data-theme="adventure">🗺️ Adventure</div>
+                    <div class="theme-option" data-theme="fantasy">🦄 Fantasy</div>
+                    <div class="theme-option" data-theme="space">🚀 Space</div>
+                    <div class="theme-option" data-theme="animals">🐘 Animals</div>
+                    <div class="theme-option" data-theme="friendship">👫 Friendship</div>
+                    <div class="theme-option" data-theme="learning">📖 Learning</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Main Character Name:</label>
+                <input type="text" id="characterName" placeholder="Enter character name">
+            </div>
+
+            <div class="form-group">
+                <label>Character Type:</label>
+                <select id="characterType">
+                    <option value="kid">Kid</option>
+                    <option value="animal">Animal</option>
+                    <option value="magical">Magical Creature</option>
+                    <option value="robot">Robot</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Story Setting:</label>
+                <select id="setting">
+                    <option value="forest">Enchanted Forest</option>
+                    <option value="space">Outer Space</option>
+                    <option value="ocean">Deep Ocean</option>
+                    <option value="city">Magical City</option>
+                    <option value="castle">Ancient Castle</option>
+                    <option value="school">Fun School</option>
+                </select>
+            </div>
+
+            <button class="generate-btn">Create My Story ✨</button>
+
+            <div class="loading">
+                <div class="loading-spinner"></div>
+                <p>Creating your magical story...</p>
+            </div>
+
+            <div class="story-output"></div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        // Theme selection
+        const themeOptions = document.querySelectorAll('.theme-option');
+        let selectedTheme = null;
+
+        themeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                themeOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                selectedTheme = option.dataset.theme;
+            });
+        });
+
+        // Generate story
+        const generateBtn = document.querySelector('.generate-btn');
+        const loadingDiv = document.querySelector('.loading');
+        const storyOutput = document.querySelector('.story-output');
+
+        async function generateStory() {
+            const characterName = document.getElementById('characterName').value;
+            const characterType = document.getElementById('characterType').value;
+            const setting = document.getElementById('setting').value;
+
+            if (!selectedTheme || !characterName) {
+                alert('Please select a theme and enter a character name!');
+                return;
+            }
+
+            loadingDiv.style.display = 'block';
+            storyOutput.innerHTML = '';
+
+            try {
+                const prompt = `Create a short, engaging children's story (150-200 words) with the following parameters:
+                    - Theme: ${selectedTheme}
+                    - Main Character: ${characterName} (a ${characterType})
+                    - Setting: ${setting}
+                    - Age Range: 4-10 years old
+                    - Include a gentle moral lesson
+                    - Keep it fun and positive
+                    - Add some simple dialogue
+                    - Include descriptive language that children can understand`;
+
+                const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${CONFIG.OPENAI_API_KEY}`
+                    },
+                    body: JSON.stringify({
+                        model: CONFIG.OPENAI_MODEL,
+                        messages: [{
+                            role: 'user',
+                            content: prompt
+                        }],
+                        max_tokens: CONFIG.OPENAI_MAX_TOKENS,
+                        temperature: CONFIG.OPENAI_TEMPERATURE
+                    })
+                });
+
+                const data = await response.json();
+                if (data.choices && data.choices[0]) {
+                    storyOutput.innerHTML = data.choices[0].message.content.replace(/\n/g, '<br>');
+                    
+                    // Add text-to-speech button
+                    const speakButton = document.createElement('button');
+                    speakButton.innerHTML = '🔊 Read Aloud';
+                    speakButton.className = 'generate-btn';
+                    speakButton.style.marginTop = '20px';
+                    speakButton.onclick = () => {
+                        const utterance = new SpeechSynthesisUtterance(data.choices[0].message.content);
+                        utterance.rate = 0.9; // Slightly slower for kids
+                        speechSynthesis.speak(utterance);
+                    };
+                    storyOutput.appendChild(speakButton);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                storyOutput.innerHTML = 'Oops! Something went wrong. Please try again.';
+            }
+
+            loadingDiv.style.display = 'none';
+        }
+
+        generateBtn.addEventListener('click', generateStory);
+    </script>
+</body>
+</html>

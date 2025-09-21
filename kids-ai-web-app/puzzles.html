@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Puzzles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .puzzle-card {
+            background: linear-gradient(135deg, #fff6e6, #ffe0e0);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .puzzle-title {
+            font-family: 'Fredoka One', cursive;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .puzzle-content {
+            font-family: 'Nunito', sans-serif;
+            margin-bottom: 15px;
+        }
+        
+        .puzzle-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ffd6d6;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        .check-answer {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+        
+        .check-answer:hover {
+            transform: translateY(-2px);
+        }
+        
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-family: 'Nunito', sans-serif;
+            font-weight: bold;
+        }
+        
+        .correct {
+            background: #c8f7c5;
+            color: #2d862d;
+        }
+        
+        .incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        .puzzle-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .puzzle-option {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+
+        .puzzle-option:hover {
+            background: #ffe0e0;
+        }
+
+        .hint-button {
+            background: #ffd6d6;
+            color: #ff6b6b;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .hint {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background: #fff3cd;
+            border-radius: 8px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-button">← Back to Home</a>
+    <div class="container">
+        <h1 class="title">Fun Puzzles! 🧩</h1>
+        <div class="puzzle-grid" id="puzzleGrid"></div>
+    </div>
+
+    <script>
+        const puzzles = [
+            {
+                type: 'riddle',
+                title: 'What has keys, but no locks?',
+                answer: 'piano',
+                hint: 'It makes beautiful music!',
+                options: ['Piano', 'Door', 'Car', 'House']
+            },
+            {
+                type: 'math',
+                title: 'If you have 3 apples and get 2 more, how many do you have?',
+                answer: '5',
+                hint: 'Count the apples: 3 + 2 = ?',
+                options: ['4', '5', '6', '7']
+            },
+            {
+                type: 'wordplay',
+                title: 'What word becomes shorter when you add two letters to it?',
+                answer: 'short',
+                hint: 'Add "er" to this word!',
+                options: ['Short', 'Long', 'Tall', 'Small']
+            },
+            {
+                type: 'sequence',
+                title: 'What comes next? 2, 4, 6, 8, __',
+                answer: '10',
+                hint: 'We\'re counting by 2s!',
+                options: ['9', '10', '11', '12']
+            }
+        ];
+
+        function createPuzzleCard(puzzle) {
+            const card = document.createElement('div');
+            card.className = 'puzzle-card';
+            
+            const content = `
+                <div class="puzzle-title">${puzzle.title}</div>
+                <div class="puzzle-content">
+                    <div class="puzzle-options">
+                        ${puzzle.options.map(option => `
+                            <div class="puzzle-option" data-answer="${option.toLowerCase()}">${option}</div>
+                        `).join('')}
+                    </div>
+                    <button class="hint-button">Need a Hint? 💡</button>
+                    <div class="hint">${puzzle.hint}</div>
+                    <div class="result"></div>
+                </div>
+            `;
+            
+            card.innerHTML = content;
+            
+            // Add event listeners
+            const options = card.querySelectorAll('.puzzle-option');
+            const result = card.querySelector('.result');
+            
+            options.forEach(option => {
+                option.addEventListener('click', () => {
+                    const userAnswer = option.dataset.answer;
+                    if (userAnswer.toLowerCase() === puzzle.answer.toLowerCase()) {
+                        result.textContent = '🎉 Correct! Well done!';
+                        result.className = 'result correct';
+                        
+                        // Text to speech celebration
+                        const utterance = new SpeechSynthesisUtterance('Correct! Well done!');
+                        utterance.rate = 0.9;
+                        speechSynthesis.speak(utterance);
+                    } else {
+                        result.textContent = '❌ Try again!';
+                        result.className = 'result incorrect';
+                    }
+                });
+            });
+            
+            const hintBtn = card.querySelector('.hint-button');
+            const hintDiv = card.querySelector('.hint');
+            
+            hintBtn.addEventListener('click', () => {
+                hintDiv.style.display = hintDiv.style.display === 'none' ? 'block' : 'none';
+            });
+            
+            return card;
+        }
+
+        const grid = document.getElementById('puzzleGrid');
+        puzzles.forEach(puzzle => {
+            grid.appendChild(createPuzzleCard(puzzle));
+        });
+    </script>
+</body>
+</html>

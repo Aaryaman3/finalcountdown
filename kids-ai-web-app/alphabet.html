@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids A-Z Learning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .alphabet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .alphabet-card {
+            background: linear-gradient(135deg, #fff6e6, #ffe0e0);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .alphabet-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .letter {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5em;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        
+        .word {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.2em;
+            color: #4a4a4a;
+        }
+        
+        .image-container {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        
+        .image-container img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-weight: bold;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-button">← Back to Home</a>
+    <div class="container">
+        <h1 class="title">Learn Your ABCs! 🎨</h1>
+        <div class="alphabet-grid" id="alphabetGrid"></div>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        const alphabetData = {
+            'A': { word: 'Apple', image: 'https://cdn-icons-png.flaticon.com/512/415/415733.png' },
+            'B': { word: 'Ball', image: 'https://cdn-icons-png.flaticon.com/512/3106/3106115.png' },
+            'C': { word: 'Cat', image: 'https://cdn-icons-png.flaticon.com/512/616/616430.png' },
+            'D': { word: 'Dog', image: 'https://cdn-icons-png.flaticon.com/512/620/620851.png' },
+            'E': { word: 'Elephant', image: 'https://cdn-icons-png.flaticon.com/512/2395/2395796.png' },
+            'F': { word: 'Fish', image: 'https://cdn-icons-png.flaticon.com/512/2344/2344084.png' },
+            'G': { word: 'Giraffe', image: 'https://cdn-icons-png.flaticon.com/512/371/371961.png' },
+            'H': { word: 'House', image: 'https://cdn-icons-png.flaticon.com/512/619/619153.png' },
+            'I': { word: 'Ice Cream', image: 'https://cdn-icons-png.flaticon.com/512/938/938063.png' },
+            'J': { word: 'Juice', image: 'https://cdn-icons-png.flaticon.com/512/2405/2405596.png' },
+            'K': { word: 'Kite', image: 'https://cdn-icons-png.flaticon.com/512/2907/2907439.png' },
+            'L': { word: 'Lion', image: 'https://cdn-icons-png.flaticon.com/512/2395/2395765.png' },
+            'M': { word: 'Moon', image: 'https://cdn-icons-png.flaticon.com/512/2949/2949508.png' },
+            'N': { word: 'Nest', image: 'https://cdn-icons-png.flaticon.com/512/2395/2395869.png' },
+            'O': { word: 'Orange', image: 'https://cdn-icons-png.flaticon.com/512/2952/2952434.png' },
+            'P': { word: 'Penguin', image: 'https://cdn-icons-png.flaticon.com/512/2395/2395774.png' },
+            'Q': { word: 'Queen', image: 'https://cdn-icons-png.flaticon.com/512/2288/2288667.png' },
+            'R': { word: 'Rainbow', image: 'https://cdn-icons-png.flaticon.com/512/2925/2925673.png' },
+            'S': { word: 'Star', image: 'https://cdn-icons-png.flaticon.com/512/2107/2107957.png' },
+            'T': { word: 'Tree', image: 'https://cdn-icons-png.flaticon.com/512/2857/2857538.png' },
+            'U': { word: 'Umbrella', image: 'https://cdn-icons-png.flaticon.com/512/2395/2395973.png' },
+            'V': { word: 'Violin', image: 'https://cdn-icons-png.flaticon.com/512/2907/2907377.png' },
+            'W': { word: 'Watch', image: 'https://cdn-icons-png.flaticon.com/512/2972/2972531.png' },
+            'X': { word: 'X-ray', image: 'https://cdn-icons-png.flaticon.com/512/2395/2395796.png' },
+            'Y': { word: 'Yacht', image: 'https://cdn-icons-png.flaticon.com/512/2942/2942813.png' },
+            'Z': { word: 'Zebra', image: 'https://cdn-icons-png.flaticon.com/512/2395/2395765.png' }
+        };
+
+        function createSpeech(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.8; // Slightly slower for kids
+            utterance.pitch = 1.2; // Slightly higher pitch
+            speechSynthesis.speak(utterance);
+        }
+
+        function createAlphabetCard(letter, data) {
+            const card = document.createElement('div');
+            card.className = 'alphabet-card';
+            card.innerHTML = `
+                <div class="letter">${letter}</div>
+                <div class="image-container">
+                    <img src="${data.image}" alt="${data.word}">
+                </div>
+                <div class="word">${letter} for ${data.word}</div>
+            `;
+            card.onclick = () => {
+                createSpeech(`${letter} for ${data.word}`);
+            };
+            return card;
+        }
+
+        const grid = document.getElementById('alphabetGrid');
+        Object.entries(alphabetData).forEach(([letter, data]) => {
+            grid.appendChild(createAlphabetCard(letter, data));
+        });
+    </script>
+</body>
+</html>
